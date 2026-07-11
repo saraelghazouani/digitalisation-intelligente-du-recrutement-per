@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: cv_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: haniabou
+      POSTGRES_PASSWORD: secure_recruit_pass
     ports:
       - "5432:5432"
     volumes:
@@ -31,7 +31,7 @@ services:
       - DB_HOST=db
       - DB_NAME=cv_db
       - DB_USER=postgres
-      - DB_PASSWORD=haniabou
+      - DB_PASSWORD=secure_recruit_pass
       - DB_PORT=5432
       - UPLOAD_DIR=/app/uploaded_resumes
     volumes:

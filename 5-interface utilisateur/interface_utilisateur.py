@@ -21,7 +21,7 @@ def connect_to_postgre():
             host=os.getenv("DB_HOST", "localhost"),
             database=os.getenv("DB_NAME", "cv_db"),
             user=os.getenv("DB_USER", "postgres"),
-            password=os.getenv("DB_PASSWORD", "haniabou")
+            password=os.getenv("DB_PASSWORD", "secure_recruit_pass")
         )
         return conn
     except Exception as e:
