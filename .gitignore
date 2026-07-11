@@ -1,0 +1,111 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+#  Usually these written to a sibling directory where the .py file is
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or app, you might want to share your .python-version if the
+#   project is co-developed in multiple versions of Python.
+# .python-version
+
+# pipenv
+#   According to Pipfile(5), the pipenv equivalent of requirements.txt is Pipfile.
+#   However, if you're building an app rather than a library, then both Pipfile and
+#   Pipfile.lock should be tracked.
+#   Please refer to https://pipenv.pypa.io/en/latest/specifications/#pipfile-5-spec for more details.
+#Pipfile.lock
+
+# poetry
+#   Similar to Pipfile.lock, poetry.lock should be tracked when building an app
+#poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, pdm.lock should be tracked when building an app
+#pdm.lock
+
+# virtualenv
+.venv
+venv/
+ENV/
+env/
+#   Often, developers don't share their local environment with others.
+#   For this reason, standard virtualenv folder names are ignored.
+venv*
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

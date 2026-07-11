@@ -1,0 +1,30 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Installer les dépendances système requises pour psycopg2-binary et pdfplumber
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copier les dépendances
+COPY requirements.txt .
+
+# Installer les dépendances Python
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Pré-télécharger les packages NLTK nécessaires pour éviter les téléchargements au runtime
+RUN python -m nltk.downloader stopwords wordnet punkt
+
+# Copier le dossier backend
+COPY backend/ ./backend
+
+# Créer le répertoire pour les fichiers uploadés
+RUN mkdir -p /app/uploaded_resumes
+
+EXPOSE 8000
+
+ENV PYTHONUNBUFFERED=1
+ENV UPLOAD_DIR=/app/uploaded_resumes
+
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
