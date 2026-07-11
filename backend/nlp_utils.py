@@ -77,8 +77,8 @@ def preprocess_text(text: str) -> str:
     lemmatizer = WordNetLemmatizer()
     lemmatized_words = [lemmatizer.lemmatize(word) for word in tokens]
     
-    # Filtrage des stopwords
-    stop_words_normal = set(stopwords.words('english'))
+    # Filtrage des stopwords (anglais et français)
+    stop_words_normal = set(stopwords.words('english')).union(set(stopwords.words('french')))
     stop_words = stop_words_normal.union(PERSONAL_STOP_WORDS)
     filtered_words = [word for word in lemmatized_words if word not in stop_words]
     
