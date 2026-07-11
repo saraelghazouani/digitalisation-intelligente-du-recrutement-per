@@ -3,7 +3,7 @@ import requests
 import os
 
 # Configuration de la page
-st.set_page_config(page_title="Espace Candidat", page_icon="📤", layout="wide")
+st.set_page_config(page_title="Espace Candidat", layout="wide")
 
 # CSS Personnalisé
 st.markdown("""
@@ -25,7 +25,7 @@ st.markdown("""
 # URL de l'API Backend
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-st.markdown('<h1 class="title-candidat">📤 Espace Candidat</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="title-candidat">Espace Candidat</h1>', unsafe_allow_html=True)
 st.write("Déposez votre CV au format PDF et complétez vos coordonnées. Notre intelligence artificielle s'occupe du reste !")
 
 st.write("---")
@@ -48,7 +48,7 @@ with col2:
     if uploaded_file is not None and name and email:
         st.info("Fichier chargé. Cliquez sur le bouton ci-dessous pour lancer l'analyse IA et soumettre votre candidature.")
         
-        if st.button("🚀 Soumettre et Classer ma Candidature", use_container_width=True):
+        if st.button("Soumettre et Classer ma Candidature", use_container_width=True):
             with st.spinner("Analyse du CV en cours (Extraction NLP & classification ML)..."):
                 try:
                     # Étape 1 : Appel à l'API de prédiction
@@ -84,7 +84,7 @@ with col2:
                         )
                         
                         if save_response.status_code == 200:
-                            st.success("🎉 Candidature soumise avec succès !")
+                            st.success("Candidature soumise avec succès !")
                             
                             # Affichage de la carte de prédiction
                             st.markdown(f"""
@@ -96,7 +96,7 @@ with col2:
                             """, unsafe_allow_html=True)
                             
                             # Démo de l'anonymisation RGPD (argument fort pour le CV !)
-                            with st.expander("🛡️ Voir l'aperçu de votre CV anonymisé en base de données (Conformité RGPD)"):
+                            with st.expander("Voir l'aperçu de votre CV anonymisé en base de données (Conformité RGPD)"):
                                 st.write("Le système a automatiquement masqué vos identifiants personnels (emails et téléphones) dans le texte extrait :")
                                 st.text_area("Texte extrait et sécurisé :", value=anonymized_text, height=180, disabled=True)
                         else:

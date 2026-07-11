@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.express as px
 
 # Configuration de la page
-st.set_page_config(page_title="Analytique RH", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Analytique RH", layout="wide")
 
 # CSS Personnalisé
 st.markdown("""
@@ -20,7 +20,7 @@ st.markdown("""
 # URL de l'API Backend
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-st.markdown('<h1 class="title-analytics">📊 HR Analytics & KPIs</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="title-analytics">HR Analytics & KPIs</h1>', unsafe_allow_html=True)
 st.write("Visualisez les indicateurs clés (KPIs) du vivier de candidats et analysez les tendances de compétences.")
 
 st.write("---")
@@ -42,7 +42,7 @@ except Exception as e:
 
 # Option d'affichage de données de démo s'il n'y a pas encore de vrais candidats
 if not real_data_loaded:
-    st.info("💡 La base de données est actuellement vide. Nous affichons des données de démonstration interactives pour illustrer le fonctionnement du dashboard.")
+    st.info("La base de données est actuellement vide. Nous affichons des données de démonstration interactives pour illustrer le fonctionnement du dashboard.")
     
     # Données fictives pour la démo
     analytics_data = {

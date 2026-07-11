@@ -4,7 +4,7 @@ import os
 import re
 
 # Configuration de la page
-st.set_page_config(page_title="Espace Recruteur", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="Espace Recruteur", layout="wide")
 
 # CSS Personnalisé Premium
 st.markdown("""
@@ -34,7 +34,7 @@ st.markdown("""
 # URL de l'API Backend
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-st.markdown('<h1 class="title-recruiter">🔍 Espace Recruteur</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="title-recruiter">Espace Recruteur</h1>', unsafe_allow_html=True)
 st.write("Filtrez les candidats par profil et département, puis recherchez et classez-les par compétences requises.")
 
 st.write("---")
@@ -63,7 +63,7 @@ with col3:
 st.write("")
 
 # Bouton de recherche
-search_clicked = st.button("🔍 Lancer la recherche intelligente", use_container_width=True)
+search_clicked = st.button("Lancer la recherche intelligente", use_container_width=True)
 
 # Gérer la requête
 if search_clicked or "search_results" in st.session_state:
@@ -134,22 +134,22 @@ if search_clicked or "search_results" in st.session_state:
             st.markdown(f"""
                 <div class="candidate-card">
                     <h3 style="margin-top:0; color:#1d1d1f;">{selected_candidate["name"]}</h3>
-                    <p>📧 <b>Email :</b> {selected_candidate["mail"] or 'Non renseigné'}</p>
-                    <p>📞 <b>Téléphone :</b> {selected_candidate["phone"] or 'Non renseigné'}</p>
-                    <p>💼 <b>Département :</b> {selected_candidate["department"].upper()}</p>
-                    <p>🎓 <b>Profil :</b> {selected_candidate["profil"].title()}</p>
-                    {"<p>🎯 <b>Score de pertinence :</b> <span style='color:#34c759; font-weight:bold;'>" + str(selected_candidate["match_score"]) + " occurrence(s)</span></p>" if "match_score" in selected_candidate else ""}
+                    <p><b>Email :</b> {selected_candidate["mail"] or 'Non renseigné'}</p>
+                    <p><b>Téléphone :</b> {selected_candidate["phone"] or 'Non renseigné'}</p>
+                    <p><b>Département :</b> {selected_candidate["department"].upper()}</p>
+                    <p><b>Profil :</b> {selected_candidate["profil"].title()}</p>
+                    {"<p><b>Score de pertinence :</b> <span style='color:#34c759; font-weight:bold;'>" + str(selected_candidate["match_score"]) + " occurrence(s)</span></p>" if "match_score" in selected_candidate else ""}
                 </div>
             """, unsafe_allow_html=True)
             
             # Bouton pour ouvrir le CV en PDF
             cv_url = f"{API_URL}/api/cv?path={selected_candidate['cv_path']}"
-            st.link_button("📂 Visualiser le CV PDF d'origine", cv_url, use_container_width=True)
+            st.link_button("Visualiser le CV PDF d'origine", cv_url, use_container_width=True)
             
             st.write("")
             
             # Affichage du texte du CV avec les mots clés surlignés
-            with st.expander("📝 Contenu textuel et Surlignage des Mots-clés"):
+            with st.expander("Contenu textuel et Surlignage des Mots-clés"):
                 text_content = selected_candidate["cv_text"]
                 
                 # Fonction de surlignage des mots clés

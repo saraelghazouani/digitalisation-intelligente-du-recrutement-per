@@ -3,7 +3,6 @@ import streamlit as st
 # Configuration de la page
 st.set_page_config(
     page_title="Plateforme Recrutement IA",
-    page_icon="💼",
     layout="wide",
 )
 
@@ -58,11 +57,6 @@ st.markdown("""
             box-shadow: 0 6px 18px rgba(0,0,0,0.08);
         }
         
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 0.8rem;
-        }
-        
         .feature-title {
             font-size: 1.3rem;
             font-weight: 600;
@@ -82,7 +76,7 @@ st.markdown("""
 st.markdown("""
     <div class="header-container">
         <div class="header-title">Digitalisation Intelligente du Recrutement</div>
-        <div class="header-subtitle">Plateforme End-to-End optimisant le matching candidat-recruteur par Intelligence Artificielle</div>
+        <div class="header-subtitle">Plateforme optimisant le matching candidat-recruteur par Intelligence Artificielle</div>
     </div>
 """, unsafe_allow_html=True)
 
@@ -90,7 +84,7 @@ st.markdown("""
 st.write("### Bienvenue sur votre plateforme de recrutement intelligente.")
 st.write("""
 Cette solution démontre la mise en œuvre d'un pipeline complet d'acquisition, de traitement NLP, de classification automatique et d'analyse de candidatures.
-Conçue dans une optique de niveau production, l'architecture découple totalement le **Frontend (Streamlit)** du **Backend (FastAPI)** et s'intègre avec une base de données **PostgreSQL**.
+L'architecture découple le Frontend (Streamlit) du Backend (FastAPI) et s'intègre avec une base de données PostgreSQL.
 """)
 
 st.write("---")
@@ -101,11 +95,10 @@ col1, col2, col3 = st.columns(3)
 with col1:
     st.markdown("""
         <div class="feature-card">
-            <div class="feature-icon">📤</div>
             <div class="feature-title">Espace Candidat</div>
             <div class="feature-desc">
                 Les candidats déposent leur CV (format PDF) et remplissent leurs coordonnées. 
-                Le système extrait le texte, procède à une <b>anonymisation stricte RGPD</b> (téléphones, emails masqués) puis catégorise instantanément le profil et le département cible grâce au Machine Learning.
+                Le système extrait le texte, procède à une anonymisation stricte RGPD (téléphones, emails masqués) puis catégorise instantanément le profil et le département cible grâce au Machine Learning.
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -113,11 +106,10 @@ with col1:
 with col2:
     st.markdown("""
         <div class="feature-card" style="border-left-color: #34c759;">
-            <div class="feature-icon">🔍</div>
             <div class="feature-title">Espace Recruteur</div>
             <div class="feature-desc">
                 Permet de rechercher des profils spécifiques. Le recruteur saisit une liste de compétences. 
-                Un algorithme de matching calcule la pertinence textuelle (fréquence de mots clés) sur les CV anonymisés pour classer les candidats par pertinence.
+                Un algorithme de matching calcule la pertinence textuelle (fréquence de mots-clés) sur les CV anonymisés pour classer les candidats par pertinence.
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -125,10 +117,9 @@ with col2:
 with col3:
     st.markdown("""
         <div class="feature-card" style="border-left-color: #ff9500;">
-            <div class="feature-icon">📊</div>
             <div class="feature-title">Dashboard RH & Analytics</div>
             <div class="feature-desc">
-                Un espace de Business Intelligence offrant des visualisations interactives (Plotly) :
+                Un espace d'analyse offrant des visualisations interactives (Plotly) :
                 statistiques de candidatures par département, distribution des profils (junior/senior/stagiaire),
                 timeline d'acquisition et nuage de compétences clés.
             </div>
@@ -140,10 +131,3 @@ st.write("---")
 # Sidebar
 st.sidebar.markdown("### Navigation")
 st.sidebar.info("Utilisez le menu ci-dessus pour naviguer entre les différents espaces.")
-st.sidebar.markdown("---")
-st.sidebar.markdown("**Stack Technique :**")
-st.sidebar.markdown("- 🚀 **API :** FastAPI & Uvicorn")
-st.sidebar.markdown("- 🤖 **ML/NLP :** NLTK, Scikit-Learn")
-st.sidebar.markdown("- 📊 **UI & Visualisation :** Streamlit, Plotly")
-st.sidebar.markdown("- 💾 **Stockage :** PostgreSQL")
-st.sidebar.markdown("- 🐋 **DevOps :** Docker Compose")
