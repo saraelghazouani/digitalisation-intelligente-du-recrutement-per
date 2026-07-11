@@ -38,7 +38,10 @@ docker compose up --build
 ### Accès aux services :
 - **Interface Utilisateur (Frontend Streamlit)** : [http://localhost:8501](http://localhost:8501)
 - **Documentation de l'API (Swagger UI Backend)** : [http://localhost:8000/docs](http://localhost:8000/docs)
-- **Base de données PostgreSQL** : Port `5432`
+- **Gestionnaire de Base de données (pgAdmin 4)** : [http://localhost:5050](http://localhost:5050)
+  - Identifiant : `admin@recruitment.com`
+  - Mot de passe : `admin_secure_pass`
+- **Base de données PostgreSQL** : Port `5432` (accessible en local)
 
 ---
 
