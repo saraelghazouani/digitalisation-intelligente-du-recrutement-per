@@ -86,11 +86,23 @@ with col2:
                         if save_response.status_code == 200:
                             st.success("Candidature soumise avec succès !")
                             
+                            # Dictionnaire de description des départements
+                            DEPARTMENTS_DESC = {
+                                "IT": "IT (Informatique / Technologies de l'Information)",
+                                "PDR": "PDR (Production / Recherche & Développement)",
+                                "LT": "LT (Logistique & Transport)",
+                                "CM": "CM (Commerce & Marketing)",
+                                "FC": "FC (Finance & Comptabilité)",
+                                "HR": "HR (Ressources Humaines)",
+                                "Other": "Other (Autre)"
+                            }
+                            dept_desc = DEPARTMENTS_DESC.get(pred_department.upper(), pred_department.upper())
+
                             # Affichage de la carte de prédiction
                             st.markdown(f"""
                                 <div class="prediction-card">
                                     <h4 style="margin-top:0; color:#1d1d1f;">Résultats de la Classification Automatique</h4>
-                                    <p><b>Département affecté :</b> <span style="color:#0071e3; font-weight:600;">{pred_department.upper()}</span></p>
+                                    <p><b>Département affecté :</b> <span style="color:#0071e3; font-weight:600;">{dept_desc}</span></p>
                                     <p><b>Profil détecté :</b> <span style="color:#34c759; font-weight:600;">{pred_profile.title()}</span></p>
                                 </div>
                             """, unsafe_allow_html=True)

@@ -93,6 +93,17 @@ col1, col2 = st.columns(2)
 with col1:
     st.subheader("Répartition des Candidats par Département")
     dept_df = pd.DataFrame(list(analytics_data["department_distribution"].items()), columns=["Département", "Nombre"])
+    # Traduction des abréviations de département
+    DEPARTMENTS_DESC = {
+        "IT": "IT (Informatique)",
+        "PDR": "PDR (Production & R&D)",
+        "LT": "LT (Logistique & Transport)",
+        "CM": "CM (Commerce & Marketing)",
+        "FC": "FC (Finance & Comptabilité)",
+        "HR": "HR (Ressources Humaines)",
+        "Other": "Other (Autre)"
+    }
+    dept_df["Département"] = dept_df["Département"].map(lambda x: DEPARTMENTS_DESC.get(x.upper(), x))
     fig_dept = px.pie(
         dept_df, 
         values="Nombre", 

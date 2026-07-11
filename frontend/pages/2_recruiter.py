@@ -34,6 +34,18 @@ st.markdown("""
 # URL de l'API Backend
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
+# Dictionnaire de correspondance des départements
+DEPARTMENTS_MAP = {
+    "Tous": "Tous",
+    "IT": "IT (Informatique / Technologies de l'Information)",
+    "PDR": "PDR (Production / Recherche & Développement)",
+    "LT": "LT (Logistique & Transport)",
+    "CM": "CM (Commerce & Marketing)",
+    "FC": "FC (Finance & Comptabilité)",
+    "HR": "HR (Ressources Humaines)",
+    "Other": "Other (Autre)"
+}
+
 st.markdown('<h1 class="title-recruiter">Espace Recruteur</h1>', unsafe_allow_html=True)
 st.write("Filtrez les candidats par profil et département, puis recherchez et classez-les par compétences requises.")
 
@@ -43,10 +55,12 @@ st.write("---")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    department = st.selectbox(
+    department_display = st.selectbox(
         "Département",
-        options=["Tous", "IT", "PDR", "LT", "CM", "FC", "HR", "Other"]
+        options=list(DEPARTMENTS_MAP.values())
     )
+    # Récupérer la clé associée au département choisi
+    department = [k for k, v in DEPARTMENTS_MAP.items() if v == department_display][0]
 
 with col2:
     profile = st.selectbox(
@@ -106,10 +120,11 @@ if search_clicked or "search_results" in st.session_state:
             # Formater les données pour l'affichage en table
             table_data = []
             for i, cand in enumerate(candidates):
+                dept_name = DEPARTMENTS_MAP.get(cand["department"].upper(), cand["department"].upper())
                 row = {
                     "Rang": i + 1,
                     "Nom": cand["name"],
-                    "Département": cand["department"].upper(),
+                    "Département": dept_name,
                     "Profil": cand["profil"].title(),
                     "Email": cand["mail"] or "Non renseigné",
                     "Téléphone": cand["phone"] or "Non renseigné",
@@ -130,13 +145,16 @@ if search_clicked or "search_results" in st.session_state:
             # Trouver l'objet candidat correspondant
             selected_candidate = next(cand for cand in candidates if cand["name"] == selected_name)
             
+            # Nom complet du département pour la fiche
+            dept_fullname = DEPARTMENTS_MAP.get(selected_candidate["department"].upper(), selected_candidate["department"].upper())
+            
             # Rendre la fiche détaillée
             st.markdown(f"""
                 <div class="candidate-card">
                     <h3 style="margin-top:0; color:#1d1d1f;">{selected_candidate["name"]}</h3>
                     <p><b>Email :</b> {selected_candidate["mail"] or 'Non renseigné'}</p>
                     <p><b>Téléphone :</b> {selected_candidate["phone"] or 'Non renseigné'}</p>
-                    <p><b>Département :</b> {selected_candidate["department"].upper()}</p>
+                    <p><b>Département :</b> {dept_fullname}</p>
                     <p><b>Profil :</b> {selected_candidate["profil"].title()}</p>
                     {"<p><b>Score de pertinence :</b> <span style='color:#34c759; font-weight:bold;'>" + str(selected_candidate["match_score"]) + " occurrence(s)</span></p>" if "match_score" in selected_candidate else ""}
                 </div>

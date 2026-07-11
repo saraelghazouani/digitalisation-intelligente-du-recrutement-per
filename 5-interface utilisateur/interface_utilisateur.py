@@ -88,7 +88,8 @@ def compare_skills(skills, documents):
 # =====================================
 def search_cv():
     """Search CVs based on department, profile, and skills."""
-    department = department_combobox.get().strip()
+    department_display = department_combobox.get().strip()
+    department = department_display.split(" ")[0] if department_display else ""
     profile = profile_combobox.get().strip()
     
     if not department or not profile:
@@ -250,7 +251,15 @@ dept_frame.pack(fill=tk.X, pady=8)
 tk.Label(dept_frame, text="Department:", bg="#ffffff", fg=TEXT_COLOR, font=("Segoe UI", 10, "bold"), width=12, anchor="w").pack(side=tk.LEFT, padx=(0, 10))
 department_combobox = ttk.Combobox(
     dept_frame,
-    values=["IT", "PDR", "LT", "CM", "FC", "HR", "Other"],
+    values=[
+        "IT (Informatique)", 
+        "PDR (Production & R&D)", 
+        "LT (Logistique & Transport)", 
+        "CM (Commerce & Marketing)", 
+        "FC (Finance & Comptabilité)", 
+        "HR (Ressources Humaines)", 
+        "Other (Autre)"
+    ],
     state="readonly",
     width=30,
     font=("Segoe UI", 10)
