@@ -64,6 +64,9 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@recruitment.com
       PGADMIN_DEFAULT_PASSWORD: admin_secure_pass
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+    volumes:
+      - ./servers.json:/pgadmin4/servers.json
     depends_on:
       - db
 

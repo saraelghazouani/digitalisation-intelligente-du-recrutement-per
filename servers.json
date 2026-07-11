@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Recrutement DB",
+      "Group": "Servers",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "cv_db",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}
